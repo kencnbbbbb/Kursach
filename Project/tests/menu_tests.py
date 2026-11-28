@@ -3,10 +3,13 @@ import csv
 import hashlib
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+
+sys.stdout.reconfigure(encoding='utf-8')
 
 binary = str(pathlib.Path(sys.argv[1]).resolve())
 output = pathlib.Path(sys.argv[3]).resolve() if len(sys.argv) == 4 and sys.argv[2] == '--output' else None
@@ -78,7 +81,8 @@ with tempfile.TemporaryDirectory(prefix='secure-sales-menu-') as root:
     text = run(directory, login('7', '5', '1', '7', '5', '2', '8', 'Техника', from_date, to_date, '1000.00'))
     record('К09', 'Сортировка и фильтрация', 'Сумма; оба направления; Техника, сумма от1000',
            'Две сортировки; один фильтр', 'Сортировка: 2,1 и 1,2; фильтр: только ID1',
-           text.count('Записей: 2') == 2 and text.count('Записей: 1') == 1)
+           text.count('Записей: 2') == 2 and text.count('Записей: 1') == 1 and
+           re.findall(r'(?m)^(\d+) \| ', text) == ['2', '1', '1', '2', '1'])
     text = run(directory, login('99', 'абв', *sale(4, 'Ошибка', 'Техника', 1, '1.00', '2026-02-30 10:00:00')[:-1]))
     occupied = directory/'selected.bin.tmp'
     occupied.write_bytes(b'occupied')

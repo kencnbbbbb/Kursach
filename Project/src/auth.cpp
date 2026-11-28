@@ -1,4 +1,5 @@
 #include "auth.hpp"
+#include <algorithm>
 #include <fstream>
 #include <openssl/crypto.h>
 #include <stdexcept>

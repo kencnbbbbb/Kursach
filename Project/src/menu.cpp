@@ -5,6 +5,7 @@
 #include <limits>
 #include <openssl/crypto.h>
 #include <stdexcept>
+#include <utility>
 #ifdef _WIN32
 #define NOMINMAX
 #include <windows.h>
@@ -36,10 +37,16 @@ public:
     explicit Password(const std::string& prompt) {
 #ifdef _WIN32
         HANDLE h=GetStdHandle(STD_INPUT_HANDLE);DWORD mode=0;bool tty=GetConsoleMode(h,&mode)!=0;
-        if(tty)SetConsoleMode(h,mode & ~ENABLE_ECHO_INPUT);
+        if(tty && !SetConsoleMode(h,mode & ~ENABLE_ECHO_INPUT))
+            throw std::runtime_error("Не удалось отключить отображение пароля");
 #else
-        termios old{};bool tty=::isatty(STDIN_FILENO)&&tcgetattr(STDIN_FILENO,&old)==0;
-        if(tty){auto mode=old;mode.c_lflag&=static_cast<tcflag_t>(~ECHO);tcsetattr(STDIN_FILENO,TCSANOW,&mode);}
+        termios old{};bool tty=::isatty(STDIN_FILENO)!=0;
+        if(tty){
+            if(tcgetattr(STDIN_FILENO,&old)!=0)throw std::runtime_error("Не удалось прочитать настройки терминала");
+            auto mode=old;mode.c_lflag&=static_cast<tcflag_t>(~ECHO);
+            if(tcsetattr(STDIN_FILENO,TCSANOW,&mode)!=0)
+                throw std::runtime_error("Не удалось отключить отображение пароля");
+        }
 #endif
         try{text=input(prompt,false);}catch(...){
 #ifdef _WIN32

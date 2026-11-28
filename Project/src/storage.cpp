@@ -12,10 +12,13 @@
 
 namespace sales {
 void putNumber(Bytes& b, std::uint64_t n, unsigned width) {
+    if (!width || width>8 || (width<8 && (n>>(width*8U))!=0))
+        throw std::runtime_error("Число не помещается в поле бинарного формата");
     for (unsigned i=0; i<width; ++i) { b.push_back(static_cast<unsigned char>(n & 255U)); n >>= 8U; }
 }
 std::uint64_t getNumber(const Bytes& b, std::size_t& p, unsigned width) {
-    if (width > 8 || p + width > b.size()) throw std::runtime_error("Неполная запись");
+    if (!width || width > 8 || p > b.size() || width > b.size() - p)
+        throw std::runtime_error("Неполная запись");
     std::uint64_t n=0;
     for (unsigned i=0; i<width; ++i) n |= static_cast<std::uint64_t>(b[p++]) << (8U*i);
     return n;

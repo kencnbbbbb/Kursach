@@ -4,6 +4,7 @@
 #include <fstream>
 #include <limits>
 #include <stdexcept>
+#include <utility>
 
 namespace sales {
 Store::Store(std::filesystem::path file,const Digest& key,std::uint8_t kind):file_(std::move(file)),key_(key),kind_(kind) {}
@@ -42,7 +43,8 @@ void checkPeriod(const std::string& from,const std::string& to) {
 }
 void Store::select(const Store& dest,const std::string& category,const std::string& from,const std::string& to) const {
     checkPeriod(from,to);
-    if (std::filesystem::absolute(file_).lexically_normal()==std::filesystem::absolute(dest.file_).lexically_normal())
+    if (std::filesystem::weakly_canonical(file_)==std::filesystem::weakly_canonical(dest.file_) ||
+        (std::filesystem::exists(dest.file_) && std::filesystem::equivalent(file_,dest.file_)))
         throw std::runtime_error("Второй файл должен отличаться от исходного");
     dest.save([&](const Sink& emit){scan([&](const Sale& s){
         if ((category.empty()||s.category==category)&&s.timestamp>=from&&s.timestamp<=to) emit(s);
