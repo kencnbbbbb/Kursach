@@ -1,27 +1,18 @@
 #include "sales.hpp"
+#include "integrity.hpp"
+#include <openssl/crypto.h>
 #include <fstream>
 #include <limits>
 #include <stdexcept>
 
 namespace sales {
-Store::Store(std::filesystem::path file):file_(std::move(file)) {}
+Store::Store(std::filesystem::path file,const Digest& key,std::uint8_t kind):file_(std::move(file)),key_(key),kind_(kind) {}
+Store::~Store(){OPENSSL_cleanse(key_.data(),key_.size());}
 void Store::save(const Source& source) const {
-    std::uint64_t count=0;
-    source([&](const Sale& s){validate(s); ++count;});
-    atomicWrite(file_,[&](std::ostream& out){
-        Bytes h={'S','S','A','L','E','S','0','0'}; putNumber(h,count,8); writeExact(out,h);
-        source([&](const Sale& s){writeExact(out,encode(s));});
-    });
+    writeSigned(file_,key_,kind_,source);
 }
 void Store::scan(const Sink& sink) const {
-    std::ifstream in(file_,std::ios::binary);
-    if (!in) throw std::runtime_error("Файл отсутствует или недоступен");
-    auto h=readExact(in,16);
-    if (std::string(h.begin(),h.begin()+8)!="SSALES00") throw std::runtime_error("Неверный формат файла");
-    std::size_t p=8; auto count=getNumber(h,p,8);
-    if (count>1000000 || std::filesystem::file_size(file_)!=16+count*PayloadSize)
-        throw std::runtime_error("Неверная длина файла");
-    for (std::uint64_t i=0;i<count;++i) sink(decode(readExact(in,PayloadSize)));
+    readVerified(file_,key_,kind_,sink);
 }
 void Store::create() {
     if (std::filesystem::exists(file_)) throw std::runtime_error("Файл уже существует; перезапись запрещена");

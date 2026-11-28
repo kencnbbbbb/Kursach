@@ -8,7 +8,8 @@ namespace sales {
 std::uint64_t number(const std::string& s, std::uint64_t maximum) {
     if (s.empty()) throw std::runtime_error("Ожидается целое неотрицательное число");
     std::uint64_t result = 0;
-    for (unsigned char c : s) {
+    for (char raw : s) {
+        auto c=static_cast<unsigned char>(raw);
         if (c < '0' || c > '9' || result > maximum / 10 ||
             (result == maximum / 10 && static_cast<unsigned>(c - '0') > maximum % 10))
             throw std::runtime_error("Число вне допустимого диапазона");

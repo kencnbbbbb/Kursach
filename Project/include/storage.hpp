@@ -9,6 +9,8 @@
 
 namespace sales {
 using Bytes = std::vector<unsigned char>;
+using Sink = std::function<void(const Sale&)>;
+using Source = std::function<void(const Sink&)>;
 constexpr std::size_t PayloadSize = 144;
 Bytes encode(const Sale& sale);
 Sale decode(const Bytes& bytes);
