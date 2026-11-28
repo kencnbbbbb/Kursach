@@ -109,7 +109,7 @@ with tempfile.TemporaryDirectory(prefix='secure-sales-menu-') as root:
         (output/'console.log').write_text('\n\n'.join(f'=== ЗАПУСК {i+1} ===\n{s}' for i,s in enumerate(logs)), encoding='utf-8')
         (output/'results.json').write_text(json.dumps(results, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
         with (output/'results.csv').open('w', encoding='utf-8-sig', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(results[0])); writer.writeheader(); writer.writerows(results)
+            writer = csv.DictWriter(stream, fieldnames=list(results[0]), lineterminator="\n"); writer.writeheader(); writer.writerows(results)
         data = output/'Контрольные данные'; data.mkdir(exist_ok=True)
         for name in ['sales.bin', 'selected.bin']:
             shutil.copyfile(directory/name, data/name)

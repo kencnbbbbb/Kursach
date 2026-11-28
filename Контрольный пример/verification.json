@@ -22,5 +22,10 @@
   "windows": "NOT_TESTED",
   "physical_power_failure": "NOT_TESTED",
   "coursework_pages": 39,
-  "technical_specification_pages": 12
+  "technical_specification_pages": 12,
+  "secret_signature_scan": {
+    "git_blobs": 71,
+    "matches": 0,
+    "scope": "Git history blobs, DOCX XML, demo binaries; token and private-key signatures"
+  }
 }
