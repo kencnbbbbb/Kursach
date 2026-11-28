@@ -1,0 +1,15 @@
+A01 BASELINE c2052ba
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:408:12: runtime error: addition of unsigned offset to <address> overflowed to <address>
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:408:12 
+NOT_REJECTED
+
+A02 BASELINE SALES MODULE
+ALIAS_EXPORT_NOT_REJECTED
+SOURCE_FILE_KIND=1
+
+A02 FIXED
+REJECTED: Второй файл должен отличаться от исходного
+SOURCE_FILE_KIND=0
+
+A01 FIXED
+REJECTED: Неполная запись

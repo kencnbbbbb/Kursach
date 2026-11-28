@@ -1,0 +1,28 @@
+##[group]Run ctest --test-dir build --output-on-failure
+2026-11-28T22:15:26.7549723Z [36;1mctest --test-dir build --output-on-failure[0m
+2026-11-28T22:15:26.7573381Z shell: /usr/bin/bash -e {0}
+2026-11-28T22:15:26.7573687Z env:
+2026-11-28T22:15:26.7573906Z   ASAN_OPTIONS: detect_leaks=1
+2026-11-28T22:15:26.7574201Z   UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+2026-11-28T22:15:26.7574549Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-28T22:15:26.7574908Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-28T22:15:26.7575288Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-28T22:15:26.7575628Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-28T22:15:26.7576003Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-28T22:15:26.7576355Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-28T22:15:26.7576647Z ##[endgroup]
+2026-11-28T22:15:27.4559595Z Internal ctest changing into directory: /home/runner/work/Kursach/Kursach/build
+2026-11-28T22:15:27.5322150Z Test project /home/runner/work/Kursach/Kursach/build
+2026-11-28T22:15:27.5845535Z     Start 1: core
+2026-11-28T22:15:30.8376889Z 1/4 Test #1: core .............................   Passed    3.21 sec
+2026-11-28T22:15:30.8402166Z     Start 2: audit_core
+2026-11-28T22:16:05.9854504Z 2/4 Test #2: audit_core .......................   Passed   35.14 sec
+2026-11-28T22:16:05.9856812Z     Start 3: menu
+2026-11-28T22:16:22.0744052Z 3/4 Test #3: menu .............................   Passed   16.09 sec
+2026-11-28T22:16:22.0744561Z     Start 4: audit_scenarios
+2026-11-28T22:16:53.1440367Z 4/4 Test #4: audit_scenarios ..................   Passed   31.07 sec
+2026-11-28T22:16:53.1442163Z 
+2026-11-28T22:16:53.1442414Z 100% tests passed, 0 tests failed out of 4
+2026-11-28T22:16:53.1442801Z 
+2026-11-28T22:16:53.1442942Z Total Test time (real) =  85.61 sec
+2026-11-28T22:16:53.1593571Z 

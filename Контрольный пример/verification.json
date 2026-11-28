@@ -8,24 +8,30 @@
   "core_checks": 69,
   "menu_scenarios": 14,
   "regular_ctest": {
-    "passed": 2,
-    "total": 2
+    "passed": 4,
+    "total": 4
   },
   "ubsan_ctest": {
-    "passed": 2,
-    "total": 2
+    "passed": 4,
+    "total": 4
   },
   "asan": {
     "status": "NOT_COMPLETED",
     "reason": "Pre-main deadlock in ASan runtime initialisation: AsanInitInternal -> get_dyld_hdr -> allocator -> AsanInitFromRtl -> StaticSpinMutex"
   },
-  "windows": "NOT_TESTED",
+  "windows": "PASS: MSVC Release, 4/4 CTest; 12.61 с; POSIX PTY и symlink сценарии пропущены",
   "physical_power_failure": "NOT_TESTED",
-  "coursework_pages": 39,
+  "coursework_pages": 40,
   "technical_specification_pages": 12,
   "secret_signature_scan": {
-    "git_blobs": 71,
+    "git_blobs": 96,
     "matches": 0,
-    "scope": "Git history blobs, DOCX XML, demo binaries; token and private-key signatures"
-  }
+    "scope": "Git history blobs and current publishable files including DOCX XML and demo binaries; token and private-key signatures"
+  },
+  "audit_core_checks": 48,
+  "audit_process_scenarios": 19,
+  "linux_sanitizers": "PASS: 4/4 CTest; ASan, UBSan, LeakSanitizer; 85.61 с",
+  "ci_url": "https://github.com/kencnbbbbb/Kursach/actions/runs/46195682288",
+  "audit_code_commit": "f9d9b9d3d930da2b1b4df474b4dd51d7a0dafbb3",
+  "audit_report_pages": 5
 }

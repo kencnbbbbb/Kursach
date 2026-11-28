@@ -1,0 +1,49 @@
+PASS offset SIZE_MAX rejected without overflow
+PASS failed read preserves offset
+PASS read past end rejected
+PASS width greater than eight rejected
+PASS zero read width rejected
+PASS zero write width rejected
+PASS oversized write width rejected
+PASS integer truncation rejected
+PASS failed integer encoding preserves output
+PASS 2000 valid randomized codec round trips
+PASS 2000 malformed randomized records processed
+PASS maximum field values round trip
+PASS zero ID rejected
+PASS excess quantity rejected
+PASS excess unit price rejected
+PASS oversized product rejected
+PASS oversized category rejected
+PASS unknown payment rejected
+PASS calendar century and year boundaries
+PASS maximum monetary values
+PASS ten malformed money strings rejected
+PASS invalid UTF8 controls surrogate and bidi override rejected
+PASS exact sort order field 1 ascending
+PASS exact sort order field 1 descending
+PASS exact sort order field 2 ascending
+PASS exact sort order field 2 descending
+PASS exact sort order field 3 ascending
+PASS exact sort order field 3 descending
+PASS exact sort order field 4 ascending
+PASS exact sort order field 4 descending
+PASS exact sort order field 5 ascending
+PASS exact sort order field 5 descending
+PASS all sorts preserve source bytes
+PASS invalid sort field rejected
+PASS inclusive time and amount filter boundaries
+PASS inclusive revenue boundary
+PASS valid empty second file
+PASS same destination rejected
+PASS hard linked destination rejected
+PASS symlinked parent alias rejected
+PASS alias export attempts preserve source
+PASS every byte mutation rejected before output: 600
+PASS every truncation rejected: 600
+PASS all 92 credential byte mutations rejected
+PASS revenue overflow rejected
+PASS failed first write rejected
+PASS failed first write creates no target and cleans temp
+PASS real read only directory preserves source
+TOTAL 48 AUDIT PASS

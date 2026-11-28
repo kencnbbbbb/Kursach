@@ -1,0 +1,47 @@
+[
+  {
+    "module": "storage",
+    "exit_code": 0,
+    "diagnostics": ""
+  },
+  {
+    "module": "integrity",
+    "exit_code": 0,
+    "diagnostics": ""
+  },
+  {
+    "module": "auth",
+    "exit_code": 0,
+    "diagnostics": ""
+  },
+  {
+    "module": "crypto",
+    "exit_code": 0,
+    "diagnostics": ""
+  },
+  {
+    "module": "validation",
+    "exit_code": 0,
+    "diagnostics": ""
+  },
+  {
+    "module": "sales",
+    "exit_code": 0,
+    "diagnostics": ""
+  },
+  {
+    "module": "query",
+    "exit_code": 0,
+    "diagnostics": ""
+  },
+  {
+    "module": "menu",
+    "exit_code": 0,
+    "diagnostics": ""
+  },
+  {
+    "module": "main",
+    "exit_code": 0,
+    "diagnostics": ""
+  }
+]

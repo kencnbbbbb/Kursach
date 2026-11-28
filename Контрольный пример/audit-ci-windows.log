@@ -1,0 +1,26 @@
+##[group]Run ctest --test-dir build -C Release --output-on-failure
+2026-11-28T22:21:50.6540239Z ctest --test-dir build -C Release --output-on-failure
+2026-11-28T22:21:50.6571751Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-28T22:21:50.6572054Z env:
+2026-11-28T22:21:50.6572205Z   PYTHONUTF8: 1
+2026-11-28T22:21:50.6572445Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-28T22:21:50.6572873Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-11-28T22:21:50.6573259Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-28T22:21:50.6573614Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-28T22:21:50.6573978Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-28T22:21:50.6574268Z ##[endgroup]
+2026-11-28T22:21:51.2070408Z Internal ctest changing into directory: D:/a/Kursach/Kursach/build
+2026-11-28T22:21:51.2854371Z Test project D:/a/Kursach/Kursach/build
+2026-11-28T22:21:51.3213148Z     Start 1: core
+2026-11-28T22:21:51.8874924Z 1/4 Test #1: core .............................   Passed    0.56 sec
+2026-11-28T22:21:51.8912587Z     Start 2: audit_core
+2026-11-28T22:21:57.3184364Z 2/4 Test #2: audit_core .......................   Passed    5.43 sec
+2026-11-28T22:21:57.3187021Z     Start 3: menu
+2026-11-28T22:21:59.9912904Z 3/4 Test #3: menu .............................   Passed    2.67 sec
+2026-11-28T22:21:59.9916336Z     Start 4: audit_scenarios
+2026-11-28T22:22:03.8938595Z 4/4 Test #4: audit_scenarios ..................   Passed    3.90 sec
+2026-11-28T22:22:03.8945867Z 
+2026-11-28T22:22:03.8946051Z 100% tests passed, 0 tests failed out of 4
+2026-11-28T22:22:03.8946519Z 
+2026-11-28T22:22:03.8946599Z Total Test time (real) =  12.61 sec
+2026-11-28T22:22:04.0040335Z 

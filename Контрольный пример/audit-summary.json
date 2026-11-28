@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-29",
+  "baseline_commit": "c2052bae22ae483aec4b281e368d9a2f8d483f3f",
+  "code_commit": "f9d9b9d3d930da2b1b4df474b4dd51d7a0dafbb3",
+  "ci_url": "https://github.com/kencnbbbbb/Kursach/actions/runs/46195682288",
+  "linux_result": "PASS: 4/4 CTest; ASan, UBSan, LeakSanitizer; 85.61 с",
+  "windows_result": "PASS: MSVC Release, 4/4 CTest; 12.61 с; POSIX PTY и symlink сценарии пропущены",
+  "macos_result": "PASS: обычная сборка и UBSan, по 4/4 CTest",
+  "original_core_checks": 69,
+  "original_menu_scenarios": 14,
+  "audit_core_checks": 48,
+  "audit_process_scenarios": 19,
+  "findings_fixed": [
+    "A01: переполнение проверки границ бинарного декодера",
+    "A02: экспорт через альтернативный путь мог заменить исходный файл",
+    "A03: нативные Unicode аргументы Windows",
+    "A04: UTF-8 тестов MSVC и Python",
+    "A05: отказ при ошибке отключения эха пароля",
+    "A06: точные проверки сортировки и остановка санитайзера при ошибке"
+  ],
+  "limitations": [
+    "Активное конкурентное изменение каталога другим процессом вне модели угроз",
+    "Нет шифрования, защиты от отката полного снимка и офлайн-подбора слабого пароля",
+    "Физическое отключение питания и настоящая Windows-консоль не испытывались",
+    "Согласование индивидуального варианта и подписи руководителя остаются обязательными"
+  ]
+}

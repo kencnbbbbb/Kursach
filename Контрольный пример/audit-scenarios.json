@@ -1,0 +1,97 @@
+[
+  {
+    "name": "unicode_directory",
+    "status": "PASS",
+    "actual": "Настройка, повторный вход, добавление и чтение в каталоге с кириллицей, пробелами и emoji"
+  },
+  {
+    "name": "all_edit_fields",
+    "status": "PASS",
+    "actual": "1 | 2026-11-28 12:34:56 | Изменённый товар | Новая категория | 3 | 123.45 | 370.35 | перевод"
+  },
+  {
+    "name": "cancel_every_add_prompt",
+    "status": "PASS",
+    "actual": "Все 8 точек отмены сохраняют исходный файл побайтно"
+  },
+  {
+    "name": "cancel_edit_delete",
+    "status": "PASS",
+    "actual": "Отмена выбора поля, значения, подтверждения изменения и удаления сохраняет байты"
+  },
+  {
+    "name": "oversized_input",
+    "status": "PASS",
+    "actual": "513-байтовая строка отклонена, следующая команда 0 обработана"
+  },
+  {
+    "name": "invalid_fields",
+    "status": "PASS",
+    "actual": "Восемь недопустимых наборов отклонены; исходные байты сохранены"
+  },
+  {
+    "name": "empty_export",
+    "status": "PASS",
+    "actual": "Пустой второй файл корректен, имеет 72 байта и повторно читается"
+  },
+  {
+    "name": "failed_export_preserves_both",
+    "status": "PASS",
+    "actual": "Занятый tmp не изменил ни исходный, ни ранее созданный второй файл"
+  },
+  {
+    "name": "missing_credentials",
+    "status": "PASS",
+    "actual": "Повторная настройка поверх существующих продаж запрещена"
+  },
+  {
+    "name": "credential_trailing_bytes",
+    "status": "PASS",
+    "actual": "Учётные данные с лишними байтами не допускают вход"
+  },
+  {
+    "name": "malformed_database_no_output",
+    "status": "PASS",
+    "actual": "Пустой, короткий, усечённый и дополненный файл не выдают продаж или выручку"
+  },
+  {
+    "name": "eof_during_operation",
+    "status": "PASS",
+    "actual": "Конец ввода при добавлении сохраняет файл и освобождает блокировку"
+  },
+  {
+    "name": "credential_maximum_boundaries",
+    "status": "PASS",
+    "actual": "Логин 31 байт UTF-8 и пароль 128 байт сохраняются и принимаются повторно"
+  },
+  {
+    "name": "credential_minimum_boundary",
+    "status": "PASS",
+    "actual": "Пароль ровно 12 байт принимается при повторном входе"
+  },
+  {
+    "name": "eof_at_first_setup",
+    "status": "PASS",
+    "actual": "Пустой stdin корректно завершает первичную настройку"
+  },
+  {
+    "name": "two_process_lock",
+    "status": "PASS",
+    "actual": "Второй реальный процесс отказал; штатный выход первого снял блокировку"
+  },
+  {
+    "name": "abrupt_exit_before_replace",
+    "status": "PASS",
+    "actual": "Принудительный _Exit(73) в середине записи оставил исходный снимок побайтно прежним"
+  },
+  {
+    "name": "symlink_output",
+    "status": "PASS",
+    "actual": "Второй файл-ссылка не изменил внешний файл"
+  },
+  {
+    "name": "terminal_password_echo",
+    "status": "PASS",
+    "actual": "В реальном PTY пароль скрыт в обоих запросах; после входа ECHO восстановлен"
+  }
+]
