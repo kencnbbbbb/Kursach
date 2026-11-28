@@ -57,7 +57,7 @@ void writeExact(std::ostream& out, const Bytes& b) {
         throw std::runtime_error("Ошибка записи файла");
 }
 void atomicWrite(const std::filesystem::path& path, const std::function<void(std::ostream&)>& writer) {
-    const auto tmp=std::filesystem::path(path.string()+".tmp");
+    auto tmp=path; tmp+=".tmp";
     if (std::filesystem::is_symlink(path)) throw std::runtime_error("Символьная ссылка вместо файла запрещена");
 #ifdef _WIN32
     HANDLE h=CreateFileW(tmp.c_str(),GENERIC_WRITE,0,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);
