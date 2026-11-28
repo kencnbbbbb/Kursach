@@ -69,7 +69,7 @@ def flow(name, title, nodes):
             arrow(x2,cy,990,cy);label('нет',875,cy-25,150,small)
             draw.rectangle((1000,cy-45,1370,cy+45),outline='black',width=3)
             svg.append(f'<rect x="1000" y="{cy-45}" width="370" height="90" fill="white" stroke="black" stroke-width="3"/>')
-            label('Сообщение об ошибке\nВозврат без изменения',1185,cy,350,small)
+            label('Отклонить операцию\nВернуть управление',1185,cy,350,small)
             label('да',510,cy+83,90,small)
         elif shape=='terminal':
             draw.rounded_rectangle((x1,y1,x2,y2),radius=45,outline='black',width=3)
@@ -81,8 +81,17 @@ def flow(name, title, nodes):
         else:
             draw.rectangle((x1,y1,x2,y2),outline='black',width=3)
             svg.append(f'<rect x="{x1}" y="{y1}" width="640" height="100" fill="white" stroke="black" stroke-width="3"/>')
-        label(text,470,cy,550)
-        if i+1<len(nodes):arrow(470,y2+(10 if shape=='decision' else 0),470,cy+115)
+        label(text,470,cy,400 if shape=='decision' else 550,small if shape=='decision' else font)
+        if i+1<len(nodes) and not (name=='01-general' and i==4):arrow(470,y2+(10 if shape=='decision' else 0),470,cy+115)
+    if name=='01-general':
+        draw.line([(150,810),(70,810),(70,645),(150,645)],fill='black',width=3)
+        arrow(130,645,150,645)
+        svg.append('<path d="M150,810 L70,810 L70,645 L150,645" fill="none" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>')
+        draw.line([(790,645),(930,645),(930,975),(790,975)],fill='black',width=3)
+        arrow(810,975,790,975)
+        svg.append('<path d="M790,645 L930,645 L930,975 L790,975" fill="none" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>')
+        label('0 / EOF',860,620,150,small)
+        label('1–13',535,725,150,small)
     svg.append('</svg>')
     (FIG/f'{name}.svg').write_text('\n'.join(svg),encoding='utf-8')
     im.save(FIG/f'{name}.png')
@@ -172,6 +181,16 @@ def heading(d,text,level=1,new=False):
 
 
 def table(d,caption,headers,rows,widths=None):
+    split=8 if caption.startswith('Таблица 5.1') else 4 if caption.startswith('Таблица 1 —') else 0
+    if split and len(rows)>split:
+        table(d,caption+' ',headers,rows[:split],widths)
+        last=d.paragraphs[-1]
+        if not last.text:last._p.getparent().remove(last._p)
+        index=len(d.paragraphs)
+        number=caption.split(' —')[0].replace('Таблица ','')
+        table(d,'Продолжение таблицы '+number,headers,rows[split:],widths)
+        d.paragraphs[index].paragraph_format.page_break_before=True
+        return
     p=para(d,caption,size=12);p.paragraph_format.first_line_indent=Mm(0);p.paragraph_format.keep_with_next=True
     t=d.add_table(rows=1,cols=len(headers));t.autofit=False
     if widths:
@@ -279,13 +298,15 @@ def technical_spec():
     ('8 Требования к составу и содержанию работ по подготовке объекта автоматизации к вводу автоматизированной системы в действие',[
     ('','Установить компилятор C++17, CMake и OpenSSL3; собрать проект по README. Для тестов консоли установить Python3. Проверить возможность создания и переименования файлов в каталоге данных. Первый запуск настроит собственные учётные данные. Для демонстрации использовать вымышленные товары из контрольного примера.')]),
     ('9 Требования к документированию',[
-    ('','Комплект: настоящее индивидуальное ТЗ с карточкой и макетами; пояснительная записка Word и PDF с листингом; исходники и заголовки; CMake; лицензия OpenSSL; схемы PNG/SVG; бинарные демонстрационные данные; протоколы CSV/JSON и фактический консольный вывод; инструкция в README. Печатные подписи и отсутствующие персональные поля заполняются вручную.')])]
+    ('','Комплект включает индивидуальное ТЗ, пояснительную записку Word/PDF с листингом, исходники, CMake, лицензию OpenSSL, схемы, контрольные файлы и протоколы испытаний. Подписи и отсутствующие сведения заполняются вручную.')])]
     for title,subsections in content:
         heading(d,title,new=title.startswith('1 '))
         for subtitle,text in subsections:
             if subtitle:heading(d,subtitle,2)
             para(d,text)
-    heading(d,'Карточка индивидуального варианта',new=True)
+        if title.startswith('5 '):
+            table(d,'Таблица 1 — Состав и содержание работ',['Этап','Результат','Срок'],[('Анализ','Перечень требований','________'),('Проектирование','Структуры, алгоритмы, карточка','________'),('Разработка','Исходники и сборка','________'),('Испытания','Протоколы и исправления','________'),('Оформление','ТЗ и пояснительная записка','________'),('Сдача','Демонстрация и защита','________')],[48,100,32])
+    heading(d,'Карточка индивидуального варианта')
     table(d,'Таблица 2 — Параметры варианта',['Параметр','Проектное решение'],[
       ('Тема',TITLE),('Разработчик','Беляков Максим, АБ-522; отчество __________________'),
       ('Руководитель и сроки','Ф. И. О. __________; начало __________; сдача __________'),

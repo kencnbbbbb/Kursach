@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1140" viewBox="0 0 1400 1140">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
+<text x="700" y="54.0" text-anchor="middle" font-family="Arial" font-size="28">Общая схема работы</text>
+<rect x="150" y="100" width="640" height="100" rx="45" fill="white" stroke="black" stroke-width="3"/>
+<text x="470" y="159.0" text-anchor="middle" font-family="Arial" font-size="28">Начало</text>
+<path d="M470,200 L470,265" stroke="black" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="150" y="265" width="640" height="100" fill="white" stroke="black" stroke-width="3"/>
+<text x="470" y="324.0" text-anchor="middle" font-family="Arial" font-size="28">Блокировка каталога и настройка / вход</text>
+<path d="M470,365 L470,430" stroke="black" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<polygon points="470,420 790,480 470,540 150,480" fill="white" stroke="black" stroke-width="3"/>
+<path d="M790,480 L990,480" stroke="black" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<text x="875" y="464.0" text-anchor="middle" font-family="Arial" font-size="25">нет</text>
+<rect x="1000" y="435" width="370" height="90" fill="white" stroke="black" stroke-width="3"/>
+<text x="1185" y="471.0" text-anchor="middle" font-family="Arial" font-size="25">Отклонить операцию</text>
+<text x="1185" y="507.0" text-anchor="middle" font-family="Arial" font-size="25">Вернуть управление</text>
+<text x="510" y="572.0" text-anchor="middle" font-family="Arial" font-size="25">да</text>
+<text x="470" y="489.0" text-anchor="middle" font-family="Arial" font-size="25">Авторизация успешна?</text>
+<path d="M470,540 L470,595" stroke="black" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<polygon points="185,595 790,595 755,695 150,695" fill="white" stroke="black" stroke-width="3"/>
+<text x="470" y="654.0" text-anchor="middle" font-family="Arial" font-size="28">Выбор команды меню</text>
+<path d="M470,695 L470,760" stroke="black" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="150" y="760" width="640" height="100" fill="white" stroke="black" stroke-width="3"/>
+<text x="470" y="819.0" text-anchor="middle" font-family="Arial" font-size="28">Выполнение операции; возврат в меню</text>
+<rect x="150" y="925" width="640" height="100" rx="45" fill="white" stroke="black" stroke-width="3"/>
+<text x="470" y="984.0" text-anchor="middle" font-family="Arial" font-size="28">Команда 0 или конец ввода: выход</text>
+<path d="M130,645 L150,645" stroke="black" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M150,810 L70,810 L70,645 L150,645" fill="none" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M810,975 L790,975" stroke="black" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M790,645 L930,645 L930,975 L790,975" fill="none" stroke="black" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="860" y="629.0" text-anchor="middle" font-family="Arial" font-size="25">0 / EOF</text>
+<text x="535" y="734.0" text-anchor="middle" font-family="Arial" font-size="25">1–13</text>
+</svg>

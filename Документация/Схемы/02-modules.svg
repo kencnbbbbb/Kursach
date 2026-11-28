@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1060"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+<path d="M700,115L700,185" stroke="black" stroke-width="3" marker-end="url(#a)"/>
+<path d="M700,265L220,365" stroke="black" stroke-width="3" marker-end="url(#a)"/>
+<path d="M700,265L700,365" stroke="black" stroke-width="3" marker-end="url(#a)"/>
+<path d="M700,265L1180,365" stroke="black" stroke-width="3" marker-end="url(#a)"/>
+<path d="M855,405L1025,405" stroke="black" stroke-width="3" marker-end="url(#a)"/>
+<path d="M1180,445L1180,545" stroke="black" stroke-width="3" marker-end="url(#a)"/>
+<path d="M220,445L220,745" stroke="black" stroke-width="3" marker-end="url(#a)"/>
+<path d="M220,445L700,745" stroke="black" stroke-width="3" marker-end="url(#a)"/>
+<path d="M1180,625L220,745" stroke="black" stroke-width="3" marker-end="url(#a)"/>
+<path d="M1180,625L700,745" stroke="black" stroke-width="3" marker-end="url(#a)"/>
+<path d="M220,825L220,945" stroke="black" stroke-width="3" marker-end="url(#a)"/>
+<path d="M700,825L700,945" stroke="black" stroke-width="3" marker-end="url(#a)"/>
+<rect x="545" y="35" width="310" height="80" fill="white" stroke="black" stroke-width="3"/><text x="700" y="86" text-anchor="middle" font-family="Arial" font-size="32">main</text>
+<rect x="545" y="185" width="310" height="80" fill="white" stroke="black" stroke-width="3"/><text x="700" y="236" text-anchor="middle" font-family="Arial" font-size="32">menu</text>
+<rect x="65" y="365" width="310" height="80" fill="white" stroke="black" stroke-width="3"/><text x="220" y="416" text-anchor="middle" font-family="Arial" font-size="32">auth</text>
+<rect x="545" y="365" width="310" height="80" fill="white" stroke="black" stroke-width="3"/><text x="700" y="416" text-anchor="middle" font-family="Arial" font-size="32">query</text>
+<rect x="1025" y="365" width="310" height="80" fill="white" stroke="black" stroke-width="3"/><text x="1180" y="416" text-anchor="middle" font-family="Arial" font-size="32">sales</text>
+<rect x="1025" y="545" width="310" height="80" fill="white" stroke="black" stroke-width="3"/><text x="1180" y="596" text-anchor="middle" font-family="Arial" font-size="32">integrity</text>
+<rect x="65" y="745" width="310" height="80" fill="white" stroke="black" stroke-width="3"/><text x="220" y="796" text-anchor="middle" font-family="Arial" font-size="32">storage</text>
+<rect x="545" y="745" width="310" height="80" fill="white" stroke="black" stroke-width="3"/><text x="700" y="796" text-anchor="middle" font-family="Arial" font-size="32">crypto</text>
+<rect x="65" y="945" width="310" height="80" fill="white" stroke="black" stroke-width="3"/><text x="220" y="996" text-anchor="middle" font-family="Arial" font-size="32">validation</text>
+<rect x="545" y="945" width="310" height="80" fill="white" stroke="black" stroke-width="3"/><text x="700" y="996" text-anchor="middle" font-family="Arial" font-size="32">OpenSSL</text>
+</svg>

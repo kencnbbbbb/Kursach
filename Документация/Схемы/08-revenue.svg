@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1470" viewBox="0 0 1400 1470">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
+<text x="700" y="54.0" text-anchor="middle" font-family="Arial" font-size="28">Выручка за выбранный период</text>
+<rect x="150" y="100" width="640" height="100" rx="45" fill="white" stroke="black" stroke-width="3"/>
+<text x="470" y="159.0" text-anchor="middle" font-family="Arial" font-size="28">Начало</text>
+<path d="M470,200 L470,265" stroke="black" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<polygon points="185,265 790,265 755,365 150,365" fill="white" stroke="black" stroke-width="3"/>
+<text x="470" y="324.0" text-anchor="middle" font-family="Arial" font-size="28">Начало и конец периода</text>
+<path d="M470,365 L470,430" stroke="black" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<polygon points="470,420 790,480 470,540 150,480" fill="white" stroke="black" stroke-width="3"/>
+<path d="M790,480 L990,480" stroke="black" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<text x="875" y="464.0" text-anchor="middle" font-family="Arial" font-size="25">нет</text>
+<rect x="1000" y="435" width="370" height="90" fill="white" stroke="black" stroke-width="3"/>
+<text x="1185" y="471.0" text-anchor="middle" font-family="Arial" font-size="25">Отклонить операцию</text>
+<text x="1185" y="507.0" text-anchor="middle" font-family="Arial" font-size="25">Вернуть управление</text>
+<text x="510" y="572.0" text-anchor="middle" font-family="Arial" font-size="25">да</text>
+<text x="470" y="489.0" text-anchor="middle" font-family="Arial" font-size="25">Период корректен?</text>
+<path d="M470,540 L470,595" stroke="black" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="150" y="595" width="640" height="100" fill="white" stroke="black" stroke-width="3"/>
+<text x="470" y="654.0" text-anchor="middle" font-family="Arial" font-size="28">Проверить HMAC записей и всего файла</text>
+<path d="M470,695 L470,760" stroke="black" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="150" y="760" width="640" height="100" fill="white" stroke="black" stroke-width="3"/>
+<text x="470" y="801.0" text-anchor="middle" font-family="Arial" font-size="28">Последовательно отбирать записи</text>
+<text x="470" y="837.0" text-anchor="middle" font-family="Arial" font-size="28">периода</text>
+<path d="M470,860 L470,925" stroke="black" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<polygon points="470,915 790,975 470,1035 150,975" fill="white" stroke="black" stroke-width="3"/>
+<path d="M790,975 L990,975" stroke="black" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<text x="875" y="959.0" text-anchor="middle" font-family="Arial" font-size="25">нет</text>
+<rect x="1000" y="930" width="370" height="90" fill="white" stroke="black" stroke-width="3"/>
+<text x="1185" y="966.0" text-anchor="middle" font-family="Arial" font-size="25">Отклонить операцию</text>
+<text x="1185" y="1002.0" text-anchor="middle" font-family="Arial" font-size="25">Вернуть управление</text>
+<text x="510" y="1067.0" text-anchor="middle" font-family="Arial" font-size="25">да</text>
+<text x="470" y="984.0" text-anchor="middle" font-family="Arial" font-size="25">Сумма не переполняется?</text>
+<path d="M470,1035 L470,1090" stroke="black" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<polygon points="185,1090 790,1090 755,1190 150,1190" fill="white" stroke="black" stroke-width="3"/>
+<text x="470" y="1149.0" text-anchor="middle" font-family="Arial" font-size="28">Показать сумму в рублях и копейках</text>
+<path d="M470,1190 L470,1255" stroke="black" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="150" y="1255" width="640" height="100" rx="45" fill="white" stroke="black" stroke-width="3"/>
+<text x="470" y="1314.0" text-anchor="middle" font-family="Arial" font-size="28">Возврат в меню</text>
+</svg>
