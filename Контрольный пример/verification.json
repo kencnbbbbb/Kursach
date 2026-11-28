@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29",
+  "platform": "macOS 26.6.2 ARM64",
+  "compiler": "AppleClang 17.0.0.17000319",
+  "cmake": "4.4.5",
+  "openssl": "3.6.4",
+  "standard": "C++17",
+  "core_checks": 69,
+  "menu_scenarios": 14,
+  "regular_ctest": {
+    "passed": 2,
+    "total": 2
+  },
+  "ubsan_ctest": {
+    "passed": 2,
+    "total": 2
+  },
+  "asan": {
+    "status": "NOT_COMPLETED",
+    "reason": "Pre-main deadlock in ASan runtime initialisation: AsanInitInternal -> get_dyld_hdr -> allocator -> AsanInitFromRtl -> StaticSpinMutex"
+  },
+  "windows": "NOT_TESTED",
+  "physical_power_failure": "NOT_TESTED",
+  "coursework_pages": 39,
+  "technical_specification_pages": 12
+}

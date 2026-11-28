@@ -1,0 +1,70 @@
+PASS single process lock
+PASS correct login
+PASS wrong password
+PASS wrong username
+PASS credential overwrite refused
+PASS random independent salt
+PASS invalid KDF parameters
+PASS no plaintext password in credential file
+PASS short password rejected
+PASS HMAC RFC4231 known answer
+PASS calendar validation
+PASS exact cents
+PASS extra decimals rejected
+PASS price overflow rejected
+PASS integer overflow rejected
+PASS portable codec round trip
+PASS terminal control rejected
+PASS invalid UTF8 rejected
+PASS wrong total rejected
+PASS missing data file
+PASS empty file
+PASS existing file not truncated
+PASS add records
+PASS duplicate ID
+PASS failed add preserves bytes
+PASS existing and missing key
+PASS edit one record only
+PASS erase chosen record
+PASS erase absent key
+PASS revenue 5200.00
+PASS empty period revenue
+PASS reversed period
+PASS export preserves source
+PASS file role authenticated
+PASS descending sort
+PASS ascending sort
+PASS sort field 1
+PASS sort field 2
+PASS sort field 3
+PASS sort field 4
+PASS sort field 5
+PASS stream filter
+PASS injected write failure
+PASS write failure preserves source and cleans temp
+PASS stale temp blocks mutation
+PASS stale temp preserves source
+PASS tampering mode 0
+PASS reject before output 0
+PASS refuse mutation of corrupt file 0
+PASS tampering mode 1
+PASS reject before output 1
+PASS refuse mutation of corrupt file 1
+PASS tampering mode 2
+PASS reject before output 2
+PASS refuse mutation of corrupt file 2
+PASS tampering mode 3
+PASS reject before output 3
+PASS refuse mutation of corrupt file 3
+PASS tampering mode 4
+PASS reject before output 4
+PASS refuse mutation of corrupt file 4
+PASS tampering mode 5
+PASS reject before output 5
+PASS refuse mutation of corrupt file 5
+PASS tampering mode 6
+PASS reject before output 6
+PASS refuse mutation of corrupt file 6
+PASS wrong data key
+PASS reopen persisted snapshot
+TOTAL 69 PASS
