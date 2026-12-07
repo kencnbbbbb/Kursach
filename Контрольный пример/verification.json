@@ -21,7 +21,7 @@
   },
   "windows": "PASS: MSVC Release, 4/4 CTest; 12.61 с; POSIX PTY и symlink сценарии пропущены",
   "physical_power_failure": "NOT_TESTED",
-  "coursework_pages": 40,
+  "coursework_pages": 46,
   "technical_specification_pages": 12,
   "secret_signature_scan": {
     "git_blobs": 96,
@@ -33,5 +33,6 @@
   "linux_sanitizers": "PASS: 4/4 CTest; ASan, UBSan, LeakSanitizer; 85.61 с",
   "ci_url": "https://github.com/kencnbbbbb/Kursach/actions/runs/46195682288",
   "audit_code_commit": "f9d9b9d3d930da2b1b4df474b4dd51d7a0dafbb3",
-  "audit_report_pages": 5
+  "audit_report_pages": 5,
+  "document_revision_date": "2026-12-07"
 }

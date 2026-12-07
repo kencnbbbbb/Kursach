@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-07",
+  "reference_pages": 51,
+  "reference_sha256": "9d49ab675bdf8246b459f0ad6cd09d6e369d56f2840e32204e9efea529cdaee3",
+  "coursework_pages": 46,
+  "pages_before_appendix": 24,
+  "appendix_pages": 22,
+  "sections": 3,
+  "headings_and_toc_entries": 32,
+  "tables_including_task": 10,
+  "own_images": 10,
+  "reference_package_parts_preserved_unchanged": 15,
+  "reference_page_geometry_preserved": true,
+  "complete_app_listing_text_preserved": true,
+  "old_student_and_topic_in_package": false,
+  "first_visible_page_number": 5,
+  "toc_page_numbers_verified": true,
+  "word_update_fields_on_open": true,
+  "visual_review": "All 46 final pages inspected; cover and task match reference; actual report content, figures and test results retained",
+  "reference_source_published": false
+}

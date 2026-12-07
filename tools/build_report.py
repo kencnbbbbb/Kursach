@@ -57,7 +57,7 @@ def source_listing(d):
                     if 'theme' in k.lower():del rf.attrib[k]
 
 
-def report():
+def report(output=None):
     audit_path=ROOT/'Контрольный пример/audit-summary.json'
     audit=json.loads(audit_path.read_text()) if audit_path.exists() else {}
     windows_note=('Сборка MSVC и четыре группы CTest проверены в Windows Server 2022 через GitHub Actions.' if audit.get('windows_result','').startswith('PASS') else 'Проверка Windows ещё не подтверждена результатом CI.')
@@ -282,8 +282,13 @@ def report():
         r=p.add_run('\t'+str(mapping.get(title,4)));r.font.size=Pt(11)
     endrun=current.add_run();endfield=OxmlElement('w:fldChar');endfield.set(qn('w:fldCharType'),'end');endrun._r.append(endfield)
     (QA/'headings.json').write_text(json.dumps([x[0] for x in headings],ensure_ascii=False,indent=2))
-    d.save(DOC/'Курсовая работа.docx')
+    destination=Path(output) if output else DOC/'Курсовая работа.docx'
+    destination.parent.mkdir(parents=True,exist_ok=True)
+    d.save(destination)
 
 if __name__=='__main__':
     from docx.enum.text import WD_TAB_ALIGNMENT,WD_TAB_LEADER
-    screenshots();report()
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path)
+    args=parser.parse_args();QA.mkdir(parents=True,exist_ok=True)
+    screenshots();report(args.output)
