@@ -1,0 +1,19 @@
+name: secure-sales
+services:
+  secure-sales:
+    image: secure-sales:coursework
+    build:
+      context: ./Project
+      target: runtime
+    stdin_open: true
+    tty: true
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - sales-data:/data
+volumes:
+  sales-data:

@@ -1,0 +1,11 @@
+**
+!CMakeLists.txt
+!Dockerfile
+!include/
+!include/**
+!src/
+!src/**
+!tests/
+!tests/**
+!licenses/
+!licenses/**

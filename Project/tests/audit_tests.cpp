@@ -9,6 +9,7 @@
 #include <limits>
 #include <random>
 #include <stdexcept>
+#include <string>
 #ifndef _WIN32
 #include <unistd.h>
 #endif
@@ -20,9 +21,17 @@ template<class F> static bool rejected(F f){try{f();return false;}catch(const st
 static Bytes bytes(const std::filesystem::path& p){std::ifstream in(p,std::ios::binary);return Bytes(std::istreambuf_iterator<char>(in),{});}
 static void raw(const std::filesystem::path& p,const Bytes& b){std::ofstream out(p,std::ios::binary);writeExact(out,b);}
 static Sale sale(std::uint64_t id=1){return {id,"2026-11-29 10:00:00","Тест","Техника",1,100,100,1};}
+#ifdef _WIN32
+int wmain(int argc,wchar_t** argv){
+    using Argument=std::wstring;
+    const Argument crashWrite=L"--crash-write";
+#else
 int main(int argc,char** argv){
-    if(argc==3&&std::string(argv[1])=="--crash-write"){
-        atomicWrite(std::filesystem::u8path(argv[2]),[](std::ostream& out){writeExact(out,{1,2,3});out.flush();std::_Exit(73);});
+    using Argument=std::string;
+    const Argument crashWrite="--crash-write";
+#endif
+    if(argc==3&&Argument(argv[1])==crashWrite){
+        atomicWrite(std::filesystem::path(argv[2]),[](std::ostream& out){writeExact(out,{1,2,3});out.flush();std::_Exit(73);});
         return 2;
     }
     auto dir=std::filesystem::temp_directory_path()/std::filesystem::path("sales-audit-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
