@@ -1,0 +1,13 @@
+Test project /Users/maximbeliakov/Desktop/Курсовая работа — Беляков Максим — АБ-522/build-reaudit-20261222
+    Start 1: core
+1/4 Test #1: core .............................   Passed    1.20 sec
+    Start 2: audit_core
+2/4 Test #2: audit_core .......................   Passed    3.21 sec
+    Start 3: menu
+3/4 Test #3: menu .............................   Passed    2.16 sec
+    Start 4: audit_scenarios
+4/4 Test #4: audit_scenarios ..................   Passed    4.00 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =  10.57 sec

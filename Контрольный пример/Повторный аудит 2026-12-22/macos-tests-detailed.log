@@ -1,0 +1,217 @@
+Start testing: Dec 22 12:56 +07
+----------------------------------------------------------
+1/4 Testing: core
+1/4 Test: core
+Command: "/Users/maximbeliakov/Documents/ChatGPT/kursach/.local/re-audit-2026-12-22/build-debug/core_tests"
+Directory: /Users/maximbeliakov/Documents/ChatGPT/kursach/.local/re-audit-2026-12-22/build-debug
+"core" start time: Dec 22 12:56 +07
+Output:
+----------------------------------------------------------
+PASS single process lock
+PASS correct login
+PASS wrong password
+PASS wrong username
+PASS credential overwrite refused
+PASS random independent salt
+PASS invalid KDF parameters
+PASS no plaintext password in credential file
+PASS short password rejected
+PASS HMAC RFC4231 known answer
+PASS calendar validation
+PASS exact cents
+PASS extra decimals rejected
+PASS price overflow rejected
+PASS integer overflow rejected
+PASS portable codec round trip
+PASS terminal control rejected
+PASS invalid UTF8 rejected
+PASS wrong total rejected
+PASS missing data file
+PASS empty file
+PASS existing file not truncated
+PASS add records
+PASS duplicate ID
+PASS failed add preserves bytes
+PASS existing and missing key
+PASS edit one record only
+PASS erase chosen record
+PASS erase absent key
+PASS revenue 5200.00
+PASS empty period revenue
+PASS reversed period
+PASS export preserves source
+PASS file role authenticated
+PASS descending sort
+PASS ascending sort
+PASS sort field 1
+PASS sort field 2
+PASS sort field 3
+PASS sort field 4
+PASS sort field 5
+PASS stream filter
+PASS injected write failure
+PASS write failure preserves source and cleans temp
+PASS stale temp blocks mutation
+PASS stale temp preserves source
+PASS tampering mode 0
+PASS reject before output 0
+PASS refuse mutation of corrupt file 0
+PASS tampering mode 1
+PASS reject before output 1
+PASS refuse mutation of corrupt file 1
+PASS tampering mode 2
+PASS reject before output 2
+PASS refuse mutation of corrupt file 2
+PASS tampering mode 3
+PASS reject before output 3
+PASS refuse mutation of corrupt file 3
+PASS tampering mode 4
+PASS reject before output 4
+PASS refuse mutation of corrupt file 4
+PASS tampering mode 5
+PASS reject before output 5
+PASS refuse mutation of corrupt file 5
+PASS tampering mode 6
+PASS reject before output 6
+PASS refuse mutation of corrupt file 6
+PASS wrong data key
+PASS reopen persisted snapshot
+TOTAL 69 PASS
+<end of output>
+Test time =   0.28 sec
+----------------------------------------------------------
+Test Passed.
+"core" end time: Dec 22 12:56 +07
+"core" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/4 Testing: audit_core
+2/4 Test: audit_core
+Command: "/Users/maximbeliakov/Documents/ChatGPT/kursach/.local/re-audit-2026-12-22/build-debug/audit_tests"
+Directory: /Users/maximbeliakov/Documents/ChatGPT/kursach/.local/re-audit-2026-12-22/build-debug
+"audit_core" start time: Dec 22 12:56 +07
+Output:
+----------------------------------------------------------
+PASS offset SIZE_MAX rejected without overflow
+PASS failed read preserves offset
+PASS read past end rejected
+PASS width greater than eight rejected
+PASS zero read width rejected
+PASS zero write width rejected
+PASS oversized write width rejected
+PASS integer truncation rejected
+PASS failed integer encoding preserves output
+PASS 2000 valid randomized codec round trips
+PASS 2000 malformed randomized records processed
+PASS maximum field values round trip
+PASS zero ID rejected
+PASS excess quantity rejected
+PASS excess unit price rejected
+PASS oversized product rejected
+PASS oversized category rejected
+PASS unknown payment rejected
+PASS calendar century and year boundaries
+PASS maximum monetary values
+PASS ten malformed money strings rejected
+PASS invalid UTF8 controls surrogate and bidi override rejected
+PASS exact sort order field 1 ascending
+PASS exact sort order field 1 descending
+PASS exact sort order field 2 ascending
+PASS exact sort order field 2 descending
+PASS exact sort order field 3 ascending
+PASS exact sort order field 3 descending
+PASS exact sort order field 4 ascending
+PASS exact sort order field 4 descending
+PASS exact sort order field 5 ascending
+PASS exact sort order field 5 descending
+PASS all sorts preserve source bytes
+PASS invalid sort field rejected
+PASS inclusive time and amount filter boundaries
+PASS inclusive revenue boundary
+PASS valid empty second file
+PASS same destination rejected
+PASS hard linked destination rejected
+PASS symlinked parent alias rejected
+PASS alias export attempts preserve source
+PASS every byte mutation rejected before output: 600
+PASS every truncation rejected: 600
+PASS all 92 credential byte mutations rejected
+PASS revenue overflow rejected
+PASS failed first write rejected
+PASS failed first write creates no target and cleans temp
+PASS real read only directory preserves source
+TOTAL 48 AUDIT PASS
+<end of output>
+Test time =   3.98 sec
+----------------------------------------------------------
+Test Passed.
+"audit_core" end time: Dec 22 12:56 +07
+"audit_core" time elapsed: 00:00:03
+----------------------------------------------------------
+
+3/4 Testing: menu
+3/4 Test: menu
+Command: "/Users/maximbeliakov/Documents/ChatGPT/kursach/.local/re-audit-2026-12-22/build-debug/menu_tests" "/Users/maximbeliakov/Documents/ChatGPT/kursach/.local/re-audit-2026-12-22/build-debug/secure_sales"
+Directory: /Users/maximbeliakov/Documents/ChatGPT/kursach/.local/re-audit-2026-12-22/build-debug
+"menu" start time: Dec 22 12:56 +07
+Output:
+----------------------------------------------------------
+К01: PASS — Первый запуск
+К02: PASS — Верная и неверная авторизация
+К04: PASS — Просмотр пустого файла
+К03: PASS — Создание и чтение продаж
+К05: PASS — Изменение, удаление и отмена
+К06: PASS — Поиск по ключу
+К07: PASS — Формирование второго файла
+К08: PASS — Повторное открытие второго файла
+К09: PASS — Сортировка и фильтрация
+К10: PASS — Ошибки ввода и файлов
+К11: PASS — Сохранение после перезапуска
+К12: PASS — Выручка за период
+Б01: PASS — Корректная целостность
+Б02: PASS — Изменение байта транзакции
+TOTAL 14 PASS
+<end of output>
+Test time =   1.73 sec
+----------------------------------------------------------
+Test Passed.
+"menu" end time: Dec 22 12:56 +07
+"menu" time elapsed: 00:00:01
+----------------------------------------------------------
+
+4/4 Testing: audit_scenarios
+4/4 Test: audit_scenarios
+Command: "/Users/maximbeliakov/Documents/ChatGPT/kursach/.local/re-audit-2026-12-22/build-debug/audit_scenarios" "/Users/maximbeliakov/Documents/ChatGPT/kursach/.local/re-audit-2026-12-22/build-debug/secure_sales" "/Users/maximbeliakov/Documents/ChatGPT/kursach/.local/re-audit-2026-12-22/build-debug/audit_tests"
+Directory: /Users/maximbeliakov/Documents/ChatGPT/kursach/.local/re-audit-2026-12-22/build-debug
+"audit_scenarios" start time: Dec 22 12:56 +07
+Output:
+----------------------------------------------------------
+PASS unicode_directory: Настройка, повторный вход, добавление и чтение в каталоге с кириллицей, пробелами и emoji
+PASS all_edit_fields: 1 | 2026-11-28 12:34:56 | Изменённый товар | Новая категория | 3 | 123.45 | 370.35 | перевод
+PASS cancel_every_add_prompt: Все 8 точек отмены сохраняют исходный файл побайтно
+PASS cancel_edit_delete: Отмена выбора поля, значения, подтверждения изменения и удаления сохраняет байты
+PASS oversized_input: 513-байтовая строка отклонена, следующая команда 0 обработана
+PASS invalid_fields: Восемь недопустимых наборов отклонены; исходные байты сохранены
+PASS empty_export: Пустой второй файл корректен, имеет 72 байта и повторно читается
+PASS failed_export_preserves_both: Занятый tmp не изменил ни исходный, ни ранее созданный второй файл
+PASS missing_credentials: Повторная настройка поверх существующих продаж запрещена
+PASS credential_trailing_bytes: Учётные данные с лишними байтами не допускают вход
+PASS malformed_database_no_output: Пустой, короткий, усечённый и дополненный файл не выдают продаж или выручку
+PASS eof_during_operation: Конец ввода при добавлении сохраняет файл и освобождает блокировку
+PASS credential_maximum_boundaries: Логин 31 байт UTF-8 и пароль 128 байт сохраняются и принимаются повторно
+PASS credential_minimum_boundary: Пароль ровно 12 байт принимается при повторном входе
+PASS eof_at_first_setup: Пустой stdin корректно завершает первичную настройку
+PASS two_process_lock: Второй реальный процесс отказал; штатный выход первого снял блокировку
+PASS abrupt_exit_before_replace: Принудительный _Exit(73) в середине записи оставил исходный снимок побайтно прежним
+PASS symlink_output: Второй файл-ссылка не изменил внешний файл
+PASS terminal_password_echo: В реальном PTY пароль скрыт в обоих запросах; после входа ECHO восстановлен
+TOTAL 19 PROCESS AUDIT PASS
+<end of output>
+Test time =   3.85 sec
+----------------------------------------------------------
+Test Passed.
+"audit_scenarios" end time: Dec 22 12:56 +07
+"audit_scenarios" time elapsed: 00:00:03
+----------------------------------------------------------
+
+End testing: Dec 22 12:56 +07

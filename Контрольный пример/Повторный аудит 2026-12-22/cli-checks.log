@@ -1,0 +1,11 @@
+PASS 1 args="--help\u000a" exit=0 marker="secure_sales [--data"
+PASS 2 args="--unknown\u000a" exit=2 marker="Использование:"
+PASS 3 args="--data\u000a" exit=2 marker="Использование:"
+PASS 4 args="--help\u000aextra\u000a" exit=2 marker="Использование:"
+PASS 5 args="--data\u000aone\u000aextra\u000a" exit=2 marker="Использование:"
+PASS 6 args="--data\u000a/var/folders/81/3wqfr2c151j09d3t16z1hnhw0000gn/T/secure-sales-tests-252554759442208-0/regular-file\u000a" exit=1 marker="Ошибка запуска:"
+PASS 7 args="--data\u000a/var/folders/81/3wqfr2c151j09d3t16z1hnhw0000gn/T/secure-sales-tests-252554759442208-0/blocked\u000a" exit=1 marker="Ошибка запуска:"
+PASS 8 args="--data\u000a/var/folders/81/3wqfr2c151j09d3t16z1hnhw0000gn/T/secure-sales-tests-252554759442208-0/Свежий каталог 🧪\u000a" exit=0 marker="Ввод завершён"
+PASS 9 args="--data\u000a/var/folders/81/3wqfr2c151j09d3t16z1hnhw0000gn/T/secure-sales-tests-252554759442208-0/alias\u000a" exit=1 marker="Каталог данных не должен быть ссылкой"
+PASS 10 args="--data\u000a\u000a" exit=1 marker="Ошибка запуска:"
+TOTAL 10 CLI CHECKS PASS

@@ -1,0 +1,78 @@
+-- The CXX compiler identification is GNU 12.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenSSL: /usr/lib/aarch64-linux-gnu/libcrypto.so (found suitable version "3.0.22", minimum required is "3.0") found components: Crypto
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/re-audit-san
+[  5%] Building CXX object CMakeFiles/menu_tests.dir/tests/menu_tests.cpp.o
+[ 10%] Building CXX object CMakeFiles/sales_core.dir/src/storage.cpp.o
+[ 15%] Building CXX object CMakeFiles/sales_core.dir/src/validation.cpp.o
+[ 21%] Building CXX object CMakeFiles/sales_core.dir/src/sales.cpp.o
+[ 26%] Linking CXX executable menu_tests
+[ 26%] Built target menu_tests
+[ 31%] Building CXX object CMakeFiles/audit_scenarios.dir/tests/audit_scenarios.cpp.o
+[ 36%] Building CXX object CMakeFiles/sales_core.dir/src/crypto.cpp.o
+[ 42%] Building CXX object CMakeFiles/sales_core.dir/src/auth.cpp.o
+[ 47%] Building CXX object CMakeFiles/sales_core.dir/src/integrity.cpp.o
+[ 52%] Linking CXX executable audit_scenarios
+[ 52%] Built target audit_scenarios
+[ 57%] Building CXX object CMakeFiles/sales_core.dir/src/query.cpp.o
+[ 63%] Linking CXX static library libsales_core.a
+[ 63%] Built target sales_core
+[ 68%] Building CXX object CMakeFiles/core_tests.dir/tests/core_tests.cpp.o
+[ 73%] Building CXX object CMakeFiles/audit_tests.dir/tests/audit_tests.cpp.o
+/src/tests/audit_tests.cpp: In function 'int main(int, char**)':
+/src/tests/audit_tests.cpp:106:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  106 |             if(!rejected([&]{readVerified(dir/"bad.bin",key.bytes,0,[&](const Sale&){++emitted;});})||emitted)throw std::runtime_error("undetected byte mutation");++flips;}
+      |             ^~
+/src/tests/audit_tests.cpp:106:164: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  106 |             if(!rejected([&]{readVerified(dir/"bad.bin",key.bytes,0,[&](const Sale&){++emitted;});})||emitted)throw std::runtime_error("undetected byte mutation");++flips;}
+      |                                                                                                                                                                    ^~
+/src/tests/audit_tests.cpp:109:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  109 |             if(!rejected([&]{readVerified(dir/"bad.bin",key.bytes,0,[](const Sale&){});}))throw std::runtime_error("undetected truncation");++cuts;}
+      |             ^~
+/src/tests/audit_tests.cpp:109:141: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  109 |             if(!rejected([&]{readVerified(dir/"bad.bin",key.bytes,0,[](const Sale&){});}))throw std::runtime_error("undetected truncation");++cuts;}
+      |                                                                                                                                             ^~
+/src/tests/audit_tests.cpp:113:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  113 |             if(!rejected([&]{login(dir/"bad-auth.bin","auditor",pass);}))throw std::runtime_error("undetected credential mutation");++changes;}
+      |             ^~
+/src/tests/audit_tests.cpp:113:133: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  113 |             if(!rejected([&]{login(dir/"bad-auth.bin","auditor",pass);}))throw std::runtime_error("undetected credential mutation");++changes;}
+      |                                                                                                                                     ^~
+[ 78%] Linking CXX executable core_tests
+[ 78%] Built target core_tests
+[ 84%] Building CXX object CMakeFiles/secure_sales.dir/src/main.cpp.o
+[ 89%] Linking CXX executable audit_tests
+[ 89%] Built target audit_tests
+[ 94%] Building CXX object CMakeFiles/secure_sales.dir/src/menu.cpp.o
+/src/src/menu.cpp: In function 'int sales::run(const std::filesystem::__cxx11::path&)':
+/src/src/menu.cpp:159:21: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  159 |                     if(!confirm())throw Cancel{};store.select(second,category,dates.first,dates.second);std::cout<<"Второй файл сформирован\n";}
+      |                     ^~
+/src/src/menu.cpp:159:50: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  159 |                     if(!confirm())throw Cancel{};store.select(second,category,dates.first,dates.second);std::cout<<"Второй файл сформирован\n";}
+      |                                                  ^~~~~
+[100%] Linking CXX executable secure_sales
+[100%] Built target secure_sales
+Internal ctest changing into directory: /tmp/re-audit-san
+Test project /tmp/re-audit-san
+    Start 1: core
+1/4 Test #1: core .............................   Passed    2.63 sec
+    Start 2: audit_core
+2/4 Test #2: audit_core .......................   Passed   22.02 sec
+    Start 3: menu
+3/4 Test #3: menu .............................   Passed   20.32 sec
+    Start 4: audit_scenarios
+4/4 Test #4: audit_scenarios ..................   Passed   45.41 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =  90.39 sec

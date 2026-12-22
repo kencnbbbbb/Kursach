@@ -1,0 +1,13 @@
+Test project /Users/maximbeliakov/Documents/ChatGPT/kursach/.local/re-audit-2026-12-22/build-ubsan
+    Start 1: core
+1/4 Test #1: core .............................   Passed    0.28 sec
+    Start 2: audit_core
+2/4 Test #2: audit_core .......................   Passed    4.58 sec
+    Start 3: menu
+3/4 Test #3: menu .............................   Passed    1.39 sec
+    Start 4: audit_scenarios
+4/4 Test #4: audit_scenarios ..................   Passed    4.43 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =  10.69 sec

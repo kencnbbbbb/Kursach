@@ -1,0 +1,15 @@
+{
+  "image": "secure-sales:re-audit-20261222-runtime",
+  "status": "PASS",
+  "synthetic_data_only": true,
+  "temporary_volume_removed": true,
+  "checks": [
+    "runtime user is UID 10001",
+    "first container creates synthetic credentials and a sale",
+    "second container reads the persisted sale and revenue 200.00",
+    "functional integrity verification succeeds after restart",
+    "read-only root, no network, no capabilities, no-new-privileges",
+    "credential and sales files have mode 0600 and owner UID 10001",
+    "session lock is removed on normal exit; Python is absent"
+  ]
+}

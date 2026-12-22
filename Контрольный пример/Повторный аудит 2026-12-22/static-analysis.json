@@ -1,0 +1,56 @@
+[
+  {
+    "file": "Project/src/auth.cpp",
+    "exit_code": 0,
+    "diagnostics": "",
+    "stdout": ""
+  },
+  {
+    "file": "Project/src/crypto.cpp",
+    "exit_code": 0,
+    "diagnostics": "",
+    "stdout": ""
+  },
+  {
+    "file": "Project/src/integrity.cpp",
+    "exit_code": 0,
+    "diagnostics": "",
+    "stdout": ""
+  },
+  {
+    "file": "Project/src/main.cpp",
+    "exit_code": 0,
+    "diagnostics": "",
+    "stdout": ""
+  },
+  {
+    "file": "Project/src/menu.cpp",
+    "exit_code": 0,
+    "diagnostics": "",
+    "stdout": ""
+  },
+  {
+    "file": "Project/src/query.cpp",
+    "exit_code": 0,
+    "diagnostics": "",
+    "stdout": ""
+  },
+  {
+    "file": "Project/src/sales.cpp",
+    "exit_code": 0,
+    "diagnostics": "",
+    "stdout": ""
+  },
+  {
+    "file": "Project/src/storage.cpp",
+    "exit_code": 0,
+    "diagnostics": "",
+    "stdout": ""
+  },
+  {
+    "file": "Project/src/validation.cpp",
+    "exit_code": 0,
+    "diagnostics": "",
+    "stdout": ""
+  }
+]

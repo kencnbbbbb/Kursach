@@ -1,0 +1,13 @@
+2026-12-22T06:05:32.4320742Z Test project D:/a/Kursach/Kursach/build
+2026-12-22T06:05:32.4700955Z     Start 1: core
+2026-12-22T06:05:33.0197426Z 1/4 Test #1: core .............................   Passed    0.55 sec
+2026-12-22T06:05:33.0238149Z     Start 2: audit_core
+2026-12-22T06:05:38.4683493Z 2/4 Test #2: audit_core .......................   Passed    5.44 sec
+2026-12-22T06:05:38.4686560Z     Start 3: menu
+2026-12-22T06:05:40.6527961Z 3/4 Test #3: menu .............................   Passed    2.18 sec
+2026-12-22T06:05:40.6530506Z     Start 4: audit_scenarios
+2026-12-22T06:05:44.6113169Z 4/4 Test #4: audit_scenarios ..................   Passed    3.96 sec
+2026-12-22T06:05:44.6117824Z
+2026-12-22T06:05:44.6118029Z 100% tests passed, 0 tests failed out of 4
+2026-12-22T06:05:44.6118540Z
+2026-12-22T06:05:44.6118836Z Total Test time (real) =  12.18 sec
